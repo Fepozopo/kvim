@@ -20,6 +20,8 @@ require('which-key').setup {
     { '<leader>m',  group = '[M]ake' },
     { '<leader>ms', group = '[S]plit' },
     { '<leader>mt', group = '[T]erminal' },
+    { 'gQ',         desc = 'Restore multicursors', mode = 'n' },
+
   },
 }
 

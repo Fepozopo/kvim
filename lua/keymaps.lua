@@ -136,6 +136,12 @@ vim.api.nvim_set_keymap('n', '<leader>msh', '<Cmd>split<CR>',
 vim.api.nvim_set_keymap('n', '<leader>mn', '<Cmd>tabnew | Oil<CR>',
     { noremap = true, silent = true, desc = '[M]ake [N]ew Tab' })
 
+-- Clear extra cursors
+vim.keymap.set('n', '<C-S-l>', function()
+    local namespace = vim.api.nvim_create_namespace 'nvim.multicursor'
+    vim.api.nvim_buf_clear_namespace(0, namespace, 0, -1)
+end, { desc = 'Clear extra cursors' })
+
 -- Insert new line without entering insert mode and remain on current line
 -- Supports count to insert multiple lines
 vim.keymap.set('n', '<CR>', function()
