@@ -1,45 +1,26 @@
--- NOTE: Plugins can also be configured to run Lua code when they are loaded.
---
--- This is often very useful to both group configuration, as well as handle
--- lazy loading plugins that don't need to be loaded immediately at startup.
---
--- For example, in the following configuration, we use:
---  event = 'VimEnter'
---
--- which loads which-key before all the UI elements are loaded. Events can be
--- normal autocommands events (`:help autocmd-events`).
---
--- Then, because we use the `opts` key (recommended), the configuration runs
--- after the plugin has been loaded as `require(MODULE).setup(opts)`.
+--- Return the GitHub URL for a plugin repository.
+---@param repo string Repository owner and name.
+---@return string url
+local function gh(repo) return 'https://github.com/' .. repo end
 
----@module 'lazy'
----@type LazySpec
-return {
-  { -- Useful plugin to show you pending keybinds.
-    'folke/which-key.nvim',
-    event = 'VimEnter',
-    ---@module 'which-key'
-    ---@type wk.Opts
-    ---@diagnostic disable-next-line: missing-fields
-    opts = {
-      -- delay between pressing a key and opening which-key (milliseconds)
-      delay = 0,
-      icons = { mappings = vim.g.have_nerd_font },
-
-      -- Document existing key chains
-      spec = {
-        { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
-        { '<leader>t', group = '[T]oggle' },
-        { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
-        { 'gr', group = 'LSP Actions', mode = { 'n' } },
-        { '<leader>a', group = '[A]I' },
-        mode = { 'n', 'v' },
-        { '<leader>c', group = '[C]opilot' },
-        { '<leader>m', group = '[M]ake' },
-        { '<leader>ms', group = '[S]plit' },
-        { '<leader>mt', group = '[T]erminal' },
-      },
-    },
+-- Install which-key to display available keybinds.
+vim.pack.add { gh 'folke/which-key.nvim' }
+-- Register the existing key groups without delaying the popup.
+require('which-key').setup {
+  delay = 0,
+  icons = { mappings = vim.g.have_nerd_font },
+  spec = {
+    { '<leader>s', group = '[S]earch',    mode = { 'n', 'v' } },
+    { '<leader>t', group = '[T]oggle' },
+    { '<leader>h', group = 'Git [H]unk',  mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
+    { 'gr',        group = 'LSP Actions', mode = { 'n' } },
+    { '<leader>a', group = '[A]I' },
+    mode = { 'n', 'v' },
+    { '<leader>c',  group = '[C]opilot' },
+    { '<leader>m',  group = '[M]ake' },
+    { '<leader>ms', group = '[S]plit' },
+    { '<leader>mt', group = '[T]erminal' },
   },
 }
+
 -- vim: ts=2 sts=2 sw=2 et

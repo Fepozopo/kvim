@@ -6,7 +6,7 @@
 vim.keymap.set('n', '<Esc>', '<Cmd>nohlsearch<CR>')
 
 -- Diagnostic Config & Keymaps
--- See :help vim.diagnostic.Opts
+--  See `:help vim.diagnostic.Opts`
 vim.diagnostic.config {
     update_in_insert = false,
     severity_sort = true,
@@ -17,8 +17,12 @@ vim.diagnostic.config {
     virtual_text = true,   -- Text shows up at the end of the line
     virtual_lines = false, -- Text shows up underneath the line, with virtual lines
 
-    -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
-    jump = { float = true },
+    -- Open a non-focused float when jumping between diagnostics.
+    jump = {
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+        end,
+    },
 }
 
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
@@ -76,8 +80,6 @@ vim.keymap.set('n', '<leader>ca', '<Cmd>Copilot suggestion toggle_auto_trigger<C
 vim.keymap.set('n', '<leader>cd', '<Cmd>Copilot disable<CR>', { desc = '[C]opilot [D]isable' })
 vim.keymap.set('n', '<leader>ce', '<Cmd>Copilot enable<CR>', { desc = '[C]opilot [E]nable' })
 
--- Toggle Markdown preview
-vim.keymap.set('n', '<leader>tm', '<Cmd>MarkdownPreviewToggle<CR>', { desc = '[T]oggle [M]arkdown Preview' })
 
 -- Oil file explorer
 vim.keymap.set('n', '<leader>e', '<Cmd>Oil --float<CR>', { desc = '[E]xplore files' })
